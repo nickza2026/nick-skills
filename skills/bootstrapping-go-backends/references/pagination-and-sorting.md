@@ -1,6 +1,14 @@
 # Pagination and sorting
 
-Treat these as two related contracts: **how the client orders a list** and **how it navigates that ordered result**. Choose the pagination mode per endpoint; do not require exact totals on every list.
+Treat these as two related contracts: **how the client orders a list** and **how it navigates that ordered result**.
+
+## Preserve existing list contracts
+
+1. **Before coding**, identify the same endpoint on the target base for edits, or the nearest list in the same module and API version for additions. Trace its mounted handler, shared paginate DTO/helper, query, serialized response and tests. Record the reference route and file locations. If peers conflict, resolve against the published contract and callers or ask a focused question. Never silently switch wrappers.
+2. **Implement** using the established helper and contract. Match input location, nesting, field names, types, requiredness, page numbering or cursor, defaults, cap and invalid-input status/error body. Preserve ordering, item envelope, empty array vs null, metadata placement, totals, next-page values and omitted vs null fields. For example, replacing `paginate.perPage` with `paginate.limit` or `next` with `hasNext` breaks callers even if the rows match. Add regression assertions using the original public JSON, independent of any modified DTO.
+3. **Verify independently** from the base revision and approved requirements. Compare equivalent requests and raw JSON on controlled fixtures through mounted routes. Check omitted and invalid pagination, empty results, exactly one page, one extra row, the next and final pages, and ties across pages without gaps or duplicates. Cite both code locations, expected vs actual values, tests run and any approved differences. For static review, trace the same cases in code and report execution as unrun. If no baseline exists, state that and verify the agreed contract without claiming parity.
+
+Apply the choices below only to unspecified behavior. An explicit contract change overrides only the requested fields. Preserve existing safeguards and flag unsafe legacy behavior for resolution.
 
 ## Select the contract from the workload
 

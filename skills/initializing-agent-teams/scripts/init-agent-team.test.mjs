@@ -37,6 +37,21 @@ test('team policy leaves concurrency to the parent within runtime capacity', () 
   for (const file of files) assert.doesNotMatch(file.content, /at most two concurrent/i);
 }));
 
+test('all adapters require list pagination checks during implementation and independent verification', () => project(root => {
+  for (const harness of ['cursor', 'codex', 'claude', 'letta', 'pi']) {
+    const { files } = makePlan(options(root, harness));
+    const prompt = role => files.find(file => file.relative.includes(`nick-${role}.`)).content;
+    for (const role of ['implementer', 'verifier']) {
+      for (const field of ['pre-change route', 'closest same-version sibling', 'paginate nesting', 'page base or cursor', 'defaults, limits', 'totals', 'next-page semantics']) {
+        assert.ok(prompt(role).includes(field), `${harness}/${role}: ${field}`);
+      }
+    }
+    assert.match(prompt('implementer'), /mounted HTTP contract tests/);
+    assert.match(prompt('verifier'), /independently compare pagination/);
+    assert.match(prompt('verifier'), /expected vs actual JSON and boundary test evidence/);
+  }
+}));
+
 test('all adapters enforce reviewer pattern continuity and reasoned file ownership without blanket bans', () => project(root => {
   for (const harness of ['cursor', 'codex', 'claude', 'letta', 'pi']) {
     const plan = makePlan(options(root, harness));

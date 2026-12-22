@@ -12,6 +12,12 @@ For the Go pgsql baseline, the explicit [query construction convention](../../bo
 
 The [domain function layout](../../bootstrapping-go-backends/references/domain-function-layout.md) rules are likewise explicit for new/changed operations: Params, Valid, and Result directly above the operation; no single-use helpers or extra files; validator-only `Valid` methods; ask before adding complexity.
 
+## List API pagination
+
+Before creating or changing a list API, inspect the pre-change route or closest same-version sibling and its tests. Reuse the matching pagination helper and preserve paginate nesting, keys and types, page base or cursor, defaults, limits, validation errors, sorting, totals and next-page semantics unless explicitly changed. Add mounted HTTP contract tests for omitted/invalid input, empty results and page boundaries.
+
+For each new or changed list API, independently compare pagination against the pre-change route or closest same-version sibling and any approved changes. Check paginate nesting, keys and types, page base or cursor, defaults, limits, errors, sorting, totals, next-page semantics and empty results. Cite baseline and changed paths/lines, expected vs actual JSON and boundary test evidence. Flag proven contract breaks as Must fix and missing coverage alone as Recommend test. Disclose missing baselines and unrun checks. Follow the [pagination comparison checklist](../../bootstrapping-go-backends/references/pagination-and-sorting.md#preserve-existing-list-contracts) even when the parent performs both steps.
+
 ## File ownership: justify new files
 
 Before creating a file, identify its concrete responsibility and inspect the natural existing owner/helper. Extend a fitting existing file when the change belongs there; do not split trivial forwarding/glue, duplicate helpers or create extra layers solely for appearance. A distinct domain/entrypoint, necessary test/fixture/migration or genuinely cohesive separation is a valid reason. Do not ban all new files, set numeric file/line quotas, omit tests or combine unrelated responsibilities just to minimize file count.

@@ -58,7 +58,7 @@ The source contains two incompatible pagination contracts:
 | `pkg/rest.Paginate` | `page`, `limit` | `page`, `limit`, `totalItems`, `totalPages`, `firstPage`, `lastPage` |
 | `pkg/api.Paginate` | `page`, `perPage` | `page`, `perPage`, `next`, optional `totalCount` after `CountTotal` |
 
-Select pagination per endpoint and workload using [pagination and sorting](pagination-and-sorting.md). Neither source wrapper is mandatory for every new list. Counted page-number navigation is appropriate when exact totals are actually required; count-free next-page navigation is appropriate when totals are unnecessary or expensive. Preserve a supplied target-contract example rather than choosing incompatible keys or metadata automatically.
+Match the existing API family first, including its wrapper and serialized fields. For a genuinely new contract, select pagination per endpoint and workload using [pagination and sorting](pagination-and-sorting.md). Neither source wrapper is mandatory for every new list. Counted page-number navigation is appropriate when exact totals are actually required; count-free next-page navigation is appropriate when totals are unnecessary or expensive. Preserve a supplied target-contract example rather than choosing incompatible keys or metadata automatically.
 
 - Define whether `paginate` is required or has defaults. Reject invalid/nonpositive values, bound page size, and guard overflow and division by zero.
 - For count-free lists, fetch at most limit + 1 rows, return at most limit, expose the chosen next-page flag, and omit unavailable totals. Do not add a full COUNT query or manufacture totalItems/totalPages.

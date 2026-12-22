@@ -73,10 +73,11 @@ For HTTP applications, define the wire format using the [API reference](referenc
 
 For every new/modified frontend-facing API, use [documenting-frontend-api-handoffs](../documenting-frontend-api-handoffs/SKILL.md) to create/update a feature `.md` covering all affected routes, request/response field references and examples, error JSON/statuses, permissions, and FE integration responsibilities only. Include indirect shared-contract changes; Swagger alone does not replace this handoff.
 
-For browsable lists, implement validated client-selected sorting and a deterministic default unless an explicitly documented fixed domain order is required. Select pagination per workload: exact totals are optional, not mandatory. Use count-free next-page navigation where totals are unnecessary; do not add a full count query merely because a source wrapper exposes total fields. Follow the user's contract examples rather than fixing pagination key names globally.
+Before coding a list API, establish [pagination compatibility](references/pagination-and-sorting.md#preserve-existing-list-contracts). Preserve existing contracts unless the task explicitly changes them. Only for a new contract, implement validated client-selected sorting and a deterministic default unless an explicitly documented fixed domain order is required. Select pagination per workload: exact totals are optional, not mandatory. Use count-free next-page navigation where totals are unnecessary; do not add a full count query merely because a source wrapper exposes total fields. Follow the user's contract examples rather than fixing pagination key names globally.
 
 ### 5. Verify and hand off
 
+- Independently verify pagination against the original contract for each new or changed list. Report the reference route, expected vs actual JSON, and boundary checks from the [pagination checklist](references/pagination-and-sorting.md#required-checks).
 - Format created/changed Go files with `gofmt`.
 - Run `go mod tidy`, `go build ./...`, `go vet ./...`, and `go test -p 4 ./...` in the new project when dependencies/toolchain are available. Report actual results, never assumed success.
 - Add race checks when supported; disclose missing toolchain/CGO requirements rather than disabling gates to claim success.
