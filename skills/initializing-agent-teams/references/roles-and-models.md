@@ -31,6 +31,6 @@ Give each child: outcome, relevant requirements/skills, exact revision/path scop
 
 The parent owns exact task logic, consolidates questions, resolves disagreement, and checks evidence. Divide by independent files/components or read-only questions. Keep one writer per file and freeze sources while tests/builds consume them. Do not force extra worktrees; use one checkout safely by default and seek approval when isolation is genuinely required.
 
-Default policy: at most two concurrent children, depth one, no external AI subprocess spawning, bounded runs, and no repeated delegation without new evidence. These are coordination policies, not universally enforceable config fields. A simple task may be cheaper and faster with no child at all.
+The parent chooses how many independent tasks to run concurrently within runtime capacity. The team adds no fixed cap. Keep delegation depth at one, bound each run, avoid external AI subprocesses, and repeat delegation only with new evidence. These are coordination policies, not universally enforceable config fields. A simple task may be cheaper and faster with no child at all.
 
 Return concise findings with files/lines, actual commands/results, confidence, and blockers. Separate exact requirement failures from hypotheses/preferences. Do not pass a review while required relevant checks remain failed, blocked, or unrun. Measure correctness, rework, elapsed time, and available cost/token evidence before claiming a more elaborate team is better.

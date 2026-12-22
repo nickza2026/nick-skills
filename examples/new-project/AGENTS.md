@@ -15,7 +15,7 @@ Read these with an available web/HTTP tool at task start, then load only the ski
 
 Detect the active harness/version and actual native capabilities. Propose suitable available per-role models with quickly confirmable defaults; use parent-model inheritance when availability cannot be established. Ask once before creating agent configuration or changing models. **After I confirm, create all seven native subagent definition files for this active harness in this project and verify discovery; do not stop after proposing defaults or copying AGENTS.md.** Reuse accepted unchanged setup rather than asking again on every task. Do not install Pi extensions or change global settings automatically.
 
-Seven available roles do not mean seven running agents. Keep requirements/final integration with the parent, use at most two concurrent subagents by default, assign one writer per file, and freeze source while verification consumes it. DB/security reviewers advise without editing. Configuration generation is not proof of native activation.
+Seven available roles do not mean seven running agents. Keep requirements/final integration with the parent, choose concurrency based on independent tasks and runtime capacity, assign one writer per file, and freeze source while verification consumes it. DB/security reviewers advise without editing. Configuration generation is not proof of native activation.
 
 Fetch public text only. Inspect and obtain execution approval before running any downloaded script; never pipe a remote response into a shell. Do not send private project files, credentials, or prompts to GitHub.
 

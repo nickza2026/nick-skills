@@ -63,7 +63,7 @@ function prompt(role) {
     '',
     'Follow higher-priority instructions, trusted project rules, and the current user authorization. The parent owns requirements and final integration.',
     'Request an outcome, relevant requirements/skills, exact scope/revision, allowed commands, file ownership, and a bounded completion condition from the parent.',
-    'Do not spawn children or start another AI process. Default team policy is at most two concurrent subagents and one writer per file; this policy is not a native sandbox guarantee.',
+    'Do not spawn children or start another AI process. The parent chooses concurrency based on independent tasks and runtime capacity. Assign one writer per file.',
     'Do not edit sources consumed by running checks. Never reproduce harm on production/shared data, real funds/credits, or live providers.',
     'Accept varied sound techniques; exact supplied task logic, safety, and meaningful evidence remain mandatory. Missing facts go to the parent, not guessed business rules.',
     'Return a concise evidence report: files/lines, actual commands and exit results if run, findings with confidence, blockers, and next action. Do not invent execution or human approval.',
@@ -115,7 +115,7 @@ function instructionBlock(source) {
     + binding
     + 'At the start of a new session, check this project\'s Nick Skills setup. Read skills/initializing-agent-teams/SKILL.md under that source and only the skill(s) relevant to the current task. Do not load every skill.\n\n'
     + 'Detect the active harness and its installed capabilities, not just folders. On first use, propose the Balanced defaults and ask once before model/config changes. Inspect .agents/nick-skills/<harness>.json; generated configuration is not proof of native activation. If setup is absent, declined, or unavailable, continue safely with the parent model and no forced delegation.\n\n'
-    + 'The parent owns requirements and final integration. Use at most two concurrent subagents by default, one writer per file, no recursive spawning, and a stable snapshot for verification. Exact task logic is mandatory; do not publish or deploy without explicit task authorization.\n'
+    + 'The parent owns requirements and final integration. Choose concurrency based on independent tasks and runtime capacity. Assign one writer per file, prevent recursive spawning, and use a stable snapshot for verification. Exact task logic is mandatory; do not publish or deploy without explicit task authorization.\n'
     + `${end}\n`;
 }
 
@@ -162,7 +162,7 @@ export function makePlan(options) {
   const state = {
     schemaVersion: 1, harness: options.harness, preset: 'balanced', models,
     ...(options.reasoning === undefined ? {} : { reasoning }),
-    policy: { maxParallel: 2, maxDelegationDepth: 1, writerOwnership: 'one-per-file', publication: 'explicit-task-authorization' },
+    policy: { parallelism: 'task-dependent', maxDelegationDepth: 1, writerOwnership: 'one-per-file', publication: 'explicit-task-authorization' },
     permissionCaveat: adapter.enforcement,
     ...(source.kind === 'local' ? { bundleRoot: source.root } : { source, remoteAvailability: 'not-checked', rendererSnapshotMatch: 'not-checked' }),
     nativeVerification: 'pending',

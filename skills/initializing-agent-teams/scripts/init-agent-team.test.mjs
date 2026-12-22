@@ -28,6 +28,15 @@ test('exactly seven distinct prefixed backend roles, including DB/security', () 
   assert.equal(roles.find(role => role.id === 'security-reviewer').access, 'read');
 });
 
+test('team policy leaves concurrency to the parent within runtime capacity', () => project(root => {
+  const { files } = makePlan(options(root));
+  const { policy } = JSON.parse(files.find(file => file.relative === '.agents/nick-skills/cursor.json').content);
+  assert.equal(policy.parallelism, 'task-dependent');
+  assert.ok(!Object.hasOwn(policy, 'maxParallel'));
+  assert.match(files.find(file => file.relative === 'AGENTS.md').content, /independent tasks and runtime capacity/);
+  for (const file of files) assert.doesNotMatch(file.content, /at most two concurrent/i);
+}));
+
 test('all adapters enforce reviewer pattern continuity and reasoned file ownership without blanket bans', () => project(root => {
   for (const harness of ['cursor', 'codex', 'claude', 'letta', 'pi']) {
     const plan = makePlan(options(root, harness));
