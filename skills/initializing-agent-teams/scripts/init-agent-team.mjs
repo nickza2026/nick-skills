@@ -114,6 +114,7 @@ function instructionBlock(source) {
   return `${begin}\n## Nick Skills\n\n`
     + binding
     + 'At the start of a new session, check this project\'s Nick Skills setup. Read skills/initializing-agent-teams/SKILL.md under that source and only the skill(s) relevant to the current task. Do not load every skill.\n\n'
+    + 'Before every external skill install, update, reinstall, sync or activation, follow skills/initializing-agent-teams/references/external-skill-review.md from the trusted Nick Skills source. Stage outside discovery, scan the entire pinned package for malware and data theft, and manually review it before execution or installation. If anything is suspicious or inspection is incomplete, stop, explain the evidence and risk, and recommend against installation. Never run candidate code to check it.\n\n'
     + 'Detect the active harness and its installed capabilities, not just folders. On first use, propose the Balanced defaults and ask once before model/config changes. Inspect .agents/nick-skills/<harness>.json; generated configuration is not proof of native activation. If setup is absent, declined, or unavailable, continue safely with the parent model and no forced delegation.\n\n'
     + 'The parent owns requirements and final integration. Choose concurrency based on independent tasks and runtime capacity. Assign one writer per file, prevent recursive spawning, and use a stable snapshot for verification. Exact task logic is mandatory; do not publish or deploy without explicit task authorization.\n'
     + `${end}\n`;

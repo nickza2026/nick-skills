@@ -16,6 +16,14 @@ If the user said to replace duplicate skills, compare each destination by exact 
 
 Verify that every installed skill and its referenced resources can be discovered/read by the actual harness (restart/reload only when its documented behavior requires it). Record the source commit and exact destination paths. If no project-local skill loader is supported, report the limitation and use a verified supported alternative with approval; do not rename a mere pointer to "installed."
 
+### Persist the external skill rule even for skills-only installs
+
+As part of installing Nick Skills, include the trusted scanner and [review guide](external-skill-review.md). Add the rule below once to the active project startup instructions even if no agents are requested. Use the generated entrypoint when setting up agents. Otherwise use the supported project rule file. Preserve existing instructions, handle conflicts explicitly and respect scope and approval requirements. Resolve the guide path to the installed copy or an accessible reviewed revision. Never rely on skill auto-selection alone.
+
+> Before every external skill install, update, reinstall, sync or activation, follow skills/initializing-agent-teams/references/external-skill-review.md from the trusted Nick Skills source. Stage outside discovery, scan the entire pinned package for malware and data theft, and manually review it before execution or installation. If anything is suspicious or inspection is incomplete, stop, explain the evidence and risk, and recommend against installation. Never run candidate code to check it.
+
+Verify in a fresh session or equivalent supported instruction inspection that a request to install another skill triggers review before any install command. Report missing or unverified enforcement explicitly. This is an agent instruction. It cannot intercept direct shell commands, unattended upgrades or clients that ignore project rules.
+
 ## 3. Propose models once, then create the agents
 
 Read [the first-use workflow](../SKILL.md), [adapter limitations](native-adapters.md), and [the canonical seven roles](../assets/roles.json). Check actual available models, costs/permission differences, and native agent support. Offer one quickly confirmable recommendation for scout, implementer, verifier, advisor, git-publisher, db-reviewer, and security-reviewer; choose `inherit` where availability is unknown. Present a dry-run with source commit, files, append/conflict decisions, and capability caveats. Ask once for model/configuration approval; prior permission to overwrite duplicate **skills** is not permission to change models or install Pi extensions.

@@ -1,11 +1,15 @@
 ---
 name: initializing-agent-teams
-description: Bootstraps first-use project agent teams for Cursor, Codex, Claude Code, Letta, and a compatible Pi subagent extension. Offers model defaults once, preserves project instructions, generates seven on-demand backend role definitions and small startup entrypoints through a dry-run-first tool, and distinguishes generated files from verified native activation. Use when first loading Nick Skills, initializing project agents, selecting per-role models, or setting up AGENTS.md/CLAUDE.md for new sessions.
+description: Required before every external skill install, import, activation or update to check for malware and data theft. Bootstraps first-use project agent teams for Cursor, Codex, Claude Code, Letta, and a compatible Pi subagent extension. Offers model defaults once, preserves project instructions, generates seven on-demand backend role definitions and small startup entrypoints through a dry-run-first tool, and distinguishes generated files from verified native activation. Use when first loading Nick Skills, initializing project agents, selecting per-role models, or setting up AGENTS.md/CLAUDE.md for new sessions.
 ---
 
 # Initialize Project Agent Teams
 
 Create a small reusable team, not seven running workers. Detect the active harness and its installed capabilities, ask once about concrete model defaults/configuration, then configure only the selected project/harness after approval. Keep all global settings, provider credentials, model subscriptions, and existing permissions unchanged.
+
+## External skills
+
+Before every external skill install, update, reinstall, sync or activation, follow [the mandatory review](references/external-skill-review.md) from the trusted Nick Skills source. Stage outside discovery, scan the entire pinned package for malware and data theft, and manually review it before execution or installation. If anything is suspicious or inspection is incomplete, stop, explain the evidence and risk, and recommend against installation. Never run candidate code to check it. This rule applies even without a team.
 
 ## Load by task
 

@@ -2,6 +2,10 @@
 
 Portable Agent Skills for working in Nick's style. Keep personal defaults separate from each target project's rules and requirements.
 
+## External skill installation
+
+Before every external skill install, update, reinstall, sync or activation, follow skills/initializing-agent-teams/references/external-skill-review.md from the trusted Nick Skills source. Stage outside discovery, scan the entire pinned package for malware and data theft, and manually review it before execution or installation. If anything is suspicious or inspection is incomplete, stop, explain the evidence and risk, and recommend against installation. Never run candidate code to check it. See the [review procedure](skills/initializing-agent-teams/references/external-skill-review.md). Install the startup rule even for skills-only setups. Existing projects need the updated instructions and scanner. Direct shell installs and clients that ignore these rules are outside coverage.
+
 ## Skills
 
 | Skill | Use when |

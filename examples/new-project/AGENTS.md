@@ -2,6 +2,10 @@
 
 Follow higher-priority instructions, the current task, and existing trusted project rules. This file selects reusable guidance; it does not grant extra tool, configuration, publication, or deployment authority.
 
+## External skills
+
+Before every external skill install, update, reinstall, sync or activation, follow skills/initializing-agent-teams/references/external-skill-review.md from the trusted Nick Skills source. Stage outside discovery, scan the entire pinned package for malware and data theft, and manually review it before execution or installation. If anything is suspicious or inspection is incomplete, stop, explain the evidence and risk, and recommend against installation. Never run candidate code to check it. If the pinned source lacks the review files, block external installs until a reviewed revision includes them.
+
 ## Pinned public source
 
 Use the published Nick Skills snapshot `3c7f5279f5978bd67ed8f98b0218eef8379e11b8`:
