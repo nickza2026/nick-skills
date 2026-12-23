@@ -8,10 +8,10 @@ Before every external skill install, update, reinstall, sync or activation, foll
 
 ## Pinned public source
 
-Use the published Nick Skills snapshot `3c7f5279f5978bd67ed8f98b0218eef8379e11b8`:
+Use the published Nick Skills snapshot `457ff251c9a7cd3e35c265c481a227c02900a170`:
 
-- Index: https://raw.githubusercontent.com/nickza2026/nick-skills/3c7f5279f5978bd67ed8f98b0218eef8379e11b8/README.md
-- First-use setup: https://raw.githubusercontent.com/nickza2026/nick-skills/3c7f5279f5978bd67ed8f98b0218eef8379e11b8/skills/initializing-agent-teams/SKILL.md
+- Index: https://raw.githubusercontent.com/nickza2026/nick-skills/457ff251c9a7cd3e35c265c481a227c02900a170/README.md
+- First-use setup: https://raw.githubusercontent.com/nickza2026/nick-skills/457ff251c9a7cd3e35c265c481a227c02900a170/skills/initializing-agent-teams/SKILL.md
 
 Read these with an available web/HTTP tool at task start, then load only the skills and resources relevant to the task. Resolve relative links against their remote document URLs at this exact commit, not against this project's directory. Do not silently switch to main or another revision.
 

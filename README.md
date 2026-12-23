@@ -51,11 +51,11 @@ This is dry-run by default. After confirming the displayed plan/models and insta
 
 The helper creates a small AGENTS.md entrypoint, a CLAUDE.md import for Claude, seven native role definitions, and a per-harness manifest. It does not launch agents or switch the running model. A linked checkout must remain accessible; shared/offline portability needs an agreed vendoring or checkout strategy. Native startup loading varies, and Letta automatic injection is not established by merely creating AGENTS.md. See [first-use details](skills/initializing-agent-teams/references/first-use-and-entrypoints.md).
 
-To point project instructions to **public GitHub** instead of a workstation path, add `--github-ref "3c7f5279f5978bd67ed8f98b0218eef8379e11b8"` for the published snapshot used below. Every resource is pinned to that revision; apply also requires `--github-source-confirmed` after checking that published files exist and match the reviewed renderer/contracts. The helper does no fetching or remote execution, and a URL is not guaranteed to auto-import in every client. See [public GitHub mode](skills/initializing-agent-teams/references/public-github-source.md). New local features are unavailable through GitHub until separately published.
+To point project instructions to **public GitHub** instead of a workstation path, add `--github-ref "457ff251c9a7cd3e35c265c481a227c02900a170"` for the published snapshot used below. Every resource is pinned to that revision; apply also requires `--github-source-confirmed` after checking that published files exist and match the reviewed renderer/contracts. The helper does no fetching or remote execution, and a URL is not guaranteed to auto-import in every client. See [public GitHub mode](skills/initializing-agent-teams/references/public-github-source.md). New local features are unavailable through GitHub until separately published.
 
 ## Copy-ready new-project example
 
-Pinned skill snapshot: **`3c7f5279f5978bd67ed8f98b0218eef8379e11b8`**, the latest published main revision verified when this example was updated. This is a real source commit, not a placeholder. The later documentation commit intentionally has a different SHA; do not make a document attempt to contain its own commit hash. Upgrade this pin deliberately when choosing a newer skill snapshot, not automatically on each chat.
+Pinned skill snapshot: **`457ff251c9a7cd3e35c265c481a227c02900a170`**, the revision introducing mandatory external skill review. This is a real source commit, not a placeholder. The later documentation commit intentionally has a different SHA; do not make a document attempt to contain its own commit hash. Upgrade this pin deliberately when choosing a newer skill snapshot, not automatically on each chat.
 
 1. Create/open the intended project folder, for example `D:\works\my-api`.
 2. Copy [examples/new-project/AGENTS.md](examples/new-project/AGENTS.md) into that project's root. It already contains public raw-GitHub URLs with the pinned SHA; no local Nick Skills checkout path is embedded.
@@ -76,7 +76,7 @@ Load only the Nick Skills needed for each task. Do not commit, push, or deploy.
 Direct bootstrap URL for the copy-ready example:
 
 ```text
-https://raw.githubusercontent.com/nickza2026/nick-skills/3c7f5279f5978bd67ed8f98b0218eef8379e11b8/skills/initializing-agent-teams/SKILL.md
+https://raw.githubusercontent.com/nickza2026/nick-skills/457ff251c9a7cd3e35c265c481a227c02900a170/skills/initializing-agent-teams/SKILL.md
 ```
 
 An agent still needs approved web/HTTP access (or an approved same-commit cache). Copying these instruction files does not fetch/execute code, launch agents, configure models, or establish native activation by itself.
