@@ -1,9 +1,11 @@
 ---
 name: reviewing-backend-prs
-description: Reviews backend PRs with Must fix, Recommend fix, Recommend test and Team review dispositions, separate from severity. Blocks on evidenced incorrect behavior, safety/data/money failures or failing tests; recommends nonblocking pattern/file improvements and missing coverage; surfaces unresolved flow or long-term bounds for team decisions. Checks exact task logic, local patterns and safe tests while keeping source read-only. Use for GitHub backend PR reviews, verifier checks or ClickUp/requirements conformance.
+description: Reviews backend PRs with Must fix, Recommend fix, Recommend test and Team review dispositions, separate from severity. Blocks on evidenced incorrect behavior, safety/data/money failures or failing tests; recommends nonblocking pattern/file improvements and missing coverage; surfaces unresolved flow or long-term bounds for team decisions. Checks exact task logic, local patterns and safe tests while keeping source read-only. Use for drafting, rewriting or replying to PR review comments, GitHub backend PR reviews, verifier checks or ClickUp/requirements conformance.
 ---
 
 # Reviewing Backend PRs
+
+When drafting, posting or replying to PR review comments, follow [conversational review comments](references/reporting.md#conversational-review-comments). Write to the author in the team's language. Keep the four categories in the summary and use plain conversation on the diff. Apply this even when the user asks only for a comment or a rewrite.
 
 On first project use, follow [agent setup](../initializing-agent-teams/SKILL.md) when available. The parent asks once before configuration/model changes; delegated children do not initialize again. Missing, declined, or non-interactive setup does not block the task or force delegation.
 
